@@ -1,0 +1,22 @@
+	<?php
+
+$conn = new PDO(
+    "mysql:host=localhost;dbname=HelloWorld",
+    "root",
+    ""
+);
+
+function secureFetch($conn, $sql, $params = []) {
+    $stmt = $conn->prepare($sql);
+    $stmt->execute($params);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+$sql = "SELECT * FROM students WHERE id = ?";
+
+$data = secureFetch($conn, $sql, [ ]);
+
+print_r($data);
+
+?>
